@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini-Arcade-Hub</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span>ARCADE HUB</span>
+            </div>
+            <button class="nav-toggle" id="nav-toggle"
+                    type="button"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <ul>
+                    <li>
+                        <a href="#">Home</a>
+                    </li>
+                    <li>
+                        <a href="#games">Games</a>
+                    </li>
+                    <li>
+                        <a href="#">Leaderboard</a>
+                    </li>
+                    <li>
+                        <button type="button">Login</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <section class="hero">
+            <div class="hero-container">
+                <span class="hero-tagline">Your ultimate browser arcade</span>
+                <h1 class="hero-title">Play. Compete.
+                    <span>Repeat.</span>
+                </h1>
+                <p class="hero-description">Classic games. New challenges. Endless fun</p>
+                <a href="#games" class="hero-button">Explore Games</a>
+            </div>
+        </section>
+
+        <section class="games" id="games">
+            <div class="games-container">
+                <h2 class="games-title">Select Your Game</h2>
+                <p class="games-description">Pick a classic and beat your high score</p>
+                <div class="games-grid" id="games-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <span class="footer-logo">ARCADE HUB</span>
+                    <p>Classic games. Endless fun.</p>
+                </div>
+                <div class="footer-right">
+                    <div class="footer-links">
+                        <a href="/">Home</a>
+                        <a href="#games">Games</a>
+                        <a href="#">Github</a>
+                    </div>
+                    <span class="footer-status">SYSTEM ONLINE</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Mini Arcade Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script type="module" src="./js/main.js"></script>
+</body>
+
+</html>
