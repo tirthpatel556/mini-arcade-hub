@@ -14,7 +14,7 @@ const games = [
     category: "strategy",
     description: "Strategy",
     image: "",
-    url: "#",
+    url: "/games/tic-tac-toe/",
   },
   {
     id: 3,

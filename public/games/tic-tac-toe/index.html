@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe | Arcade Hub</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-logo">
+                <span>ARCADE HUB</span>
+            </div>
+            <div class="nav-links">
+                <a href="/">← BACK TO ARCADE</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="game-container">
+
+        <div class="game-heading">
+            <span class="game-description">STRATEGY / GAME 01</span>
+            <h1 class="game-title">TIC-TAC-TOE</h1>
+            <p class="game-motive">Three in a row. One winner.</p>
+        </div>
+
+        <div class="game-scorecard">
+            <div class="score-card player-x">
+                <span>PLAYER X</span>
+                <span id="score-x">0</span>
+            </div>
+
+            <div class="score-card draws">
+                <span>DRAWS</span>
+                <span id="score-draw">0</span>
+            </div>
+
+            <div class="score-card player-o">
+                <span>PLAYER O</span>
+                <span id="score-o">0</span>
+            </div>
+        </div>
+
+        <div class="game-status" aria-live="polite">
+            PLAYER X'S TURN
+        </div>
+
+        <div class="game-board">
+            <button type="button" class="cell" data-index="0" aria-label="Cell 1"></button>
+            <button type="button" class="cell" data-index="1" aria-label="Cell 2"></button>
+            <button type="button" class="cell" data-index="2" aria-label="Cell 3"></button>
+            <button type="button" class="cell" data-index="3" aria-label="Cell 4"></button>
+            <button type="button" class="cell" data-index="4" aria-label="Cell 5"></button>
+            <button type="button" class="cell" data-index="5" aria-label="Cell 6"></button>
+            <button type="button" class="cell" data-index="6" aria-label="Cell 7"></button>
+            <button type="button" class="cell" data-index="7" aria-label="Cell 8"></button>
+            <button type="button" class="cell" data-index="8" aria-label="Cell 9"></button>
+        </div>
+
+        <div class="game-controls">
+            <button type="button" class="restart">
+                ↻ RESTART GAME
+            </button>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© 2026 Mini Arcade Hub</p>
+        </div>
+    </footer>
+
+</body>
