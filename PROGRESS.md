@@ -37,3 +37,29 @@
 - Learn keyboard event handling.
 - Implement snake movement.
 - Understand game loops and timers.
+
+## Day 2 - December 30, 2026
+
+### Completed
+- Created Tic-Tac-Toe game interface.
+- Implemented game state management.
+- Added player turns and cell click events.
+- Implemented move validation.
+- Added win and draw detection.
+- Implemented restart functionality.
+- Added a functional scoreboard.
+- Tested game functionality.
+
+### JavaScript Concepts Practiced
+- Arrays and nested arrays
+- Array destructuring
+- forEach(), filter() and includes()
+- DOM selection and manipulation
+- Event listeners and callbacks
+- Conditional statements
+- Guard clauses and early returns
+- Functions and game state management
+
+### Next Steps
+- Strengthen JavaScript problem-solving.
+- Begin the next arcade game.
