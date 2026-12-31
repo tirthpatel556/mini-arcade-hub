@@ -22,7 +22,7 @@ const games = [
     category: "puzzle",
     description: "Brain challenge",
     image: "",
-    url: "#",
+    url: "/games/memory",
   },
 ];
 

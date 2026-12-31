@@ -31,7 +31,7 @@ function checkWinner() {
             }
             const [a,b,c] = combination
             if (board[a]!== "" && board[a] === board[b] && board[b] === board[c]) {
-                console.log("Winnder found!")
+                // console.log("Winnder found!")
                 gameActive = false
                 gameStatus.textContent = `PLAYER ${currentPlayer} Won`;
                 if (currentPlayer === "X") {
@@ -79,7 +79,7 @@ cells.forEach((cell) => {
     }
     board[index] = currentPlayer;
     cell.textContent = currentPlayer;
-    console.log(board);
+    // console.log(board);
     checkWinner()
     if (!gameActive) {
         return

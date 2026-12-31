@@ -1,0 +1,362 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #181818;
+    --surface: #282822;
+    --border: #45453e;
+    --text: #f5efdf;
+    --muted: #aaa99f;
+    --yellow: #ffcc45;
+    --orange: #ff7050;
+    --green: #98bd78;
+    --pixel-font: 'Press Start 2P', monospace;
+    --body-font: 'Space Grotesk', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body-font);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 5px;
+}
+
+.header {
+    background: var(--bg);
+    border-bottom: 2px solid var(--yellow);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.nav-logo {
+    font-family: var(--pixel-font);
+    font-size: 16px;
+    color: var(--yellow);
+}
+
+.nav-links a {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--yellow);
+}
+
+.game-container {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 60px 24px;
+    text-align: center;
+    flex: 1;
+}
+
+.game-heading {
+    margin-bottom: 35px;
+}
+
+.game-description {
+    display: inline-block;
+    color: var(--orange);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+}
+
+.game-title {
+    font-family: var(--pixel-font);
+    color: var(--orange);
+    font-size: clamp(20px, 5vw, 36px);
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.game-motive {
+    color: var(--muted);
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.game-scorecard {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 480px;
+    margin: 0 auto 30px;
+}
+
+.score-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 22px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 4px 4px 0 #101010;
+}
+
+.score-card span:first-child {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.score-card span:last-child {
+    font-family: var(--pixel-font);
+    font-size: clamp(11px, 3vw, 20px);
+}
+
+.moves {
+    color: var(--yellow);
+    border-color: var(--yellow);
+}
+
+.matches {
+    color: var(--green);
+    border-color: var(--green);
+}
+
+.time {
+    color: var(--orange);
+    border-color: var(--orange);
+}
+
+.game-status {
+    font-family: var(--pixel-font);
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--green);
+    margin-bottom: 28px;
+    min-height: 24px;
+}
+
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.memory-card {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    color: var(--orange);
+    font-family: var(--pixel-font);
+    font-size: clamp(16px, 5vw, 30px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 4px 4px 0 #101010;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.memory-card:hover:not(.flipped):not(.matched):not(:disabled) {
+    border-color: var(--orange);
+    transform: translateY(-3px);
+}
+
+.memory-card:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 #101010;
+}
+
+.memory-card.flipped {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: var(--bg);
+    transform: rotateY(0deg);
+    cursor: default;
+    animation: card-flip 0.25s ease;
+}
+
+.memory-card.matched {
+    background: #293525;
+    border-color: var(--green);
+    color: var(--green);
+    cursor: default;
+    animation: match-pop 0.3s ease;
+}
+
+.memory-card:disabled {
+    cursor: default;
+}
+
+.memory-card.wrong {
+    border-color: #ff4545;
+    animation: shake 0.3s ease;
+}
+
+.game-controls {
+    max-width: 420px;
+    margin: 30px auto 0;
+}
+
+.restart {
+    width: 100%;
+    padding: 20px 16px;
+    background: var(--orange);
+    color: var(--bg);
+    border: 2px solid var(--orange);
+    font-family: var(--pixel-font);
+    font-size: 12px;
+    line-height: 1.6;
+    box-shadow: 5px 5px 0 #8b3929;
+    transition: all 0.2s ease;
+}
+
+.restart:hover {
+    background: #ff896f;
+    border-color: #ff896f;
+    transform: translateY(-2px);
+}
+
+.restart:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 #8b3929;
+}
+
+.footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 24px;
+    text-align: center;
+}
+
+.footer-bottom {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@keyframes card-flip {
+    0% {
+        transform: rotateY(90deg);
+    }
+
+    100% {
+        transform: rotateY(0deg);
+    }
+}
+
+@keyframes match-pop {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-4px);
+    }
+
+    75% {
+        transform: translateX(4px);
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 20px 16px;
+    }
+
+    .nav-logo {
+        font-size: 11px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .game-container {
+        padding: 40px 20px;
+    }
+
+    .game-scorecard {
+        gap: 8px;
+    }
+
+    .score-card {
+        padding: 18px 6px;
+    }
+
+    .score-card span:first-child {
+        font-size: 10px;
+    }
+
+    #game-board {
+        gap: 8px;
+    }
+
+    .game-status {
+        font-size: 9px;
+    }
+
+    .restart {
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
