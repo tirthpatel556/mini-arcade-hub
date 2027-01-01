@@ -63,3 +63,17 @@
 ### Next Steps
 - Strengthen JavaScript problem-solving.
 - Begin the next arcade game.
+
+## Day 4 — January 1, 2027
+
+### Completed
+- Implemented Fisher–Yates shuffle algorithm.
+- Added dynamic card rendering and flipping.
+- Implemented matching logic and board locking.
+- Added move counter and formatted game timer.
+- Implemented win detection and restart functionality.
+- Handled pending timeout and timer cleanup.
+- Successfully passed all 10 browser tests.
+
+### Next Session
+- Begin Snake game development.
